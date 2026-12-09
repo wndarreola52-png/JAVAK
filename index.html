@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catálogo de Propiedades | JAVAK+ Inmobiliaria</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --negro: #000000;
+      --ambar: #F4B024;
+      --azul: #B2CBD9;
+      --blanco: #FFFFFF;
+      --gris-fondo: #F5F7F8;
+    }
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: var(--gris-fondo);
+      color: var(--negro);
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background-color: var(--negro);
+      color: var(--blanco);
+      padding: 24px 15px;
+      text-align: center;
+      border-bottom: 5px solid var(--ambar);
+    }
+    header h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.6rem;
+      margin: 0;
+      letter-spacing: 2px;
+    }
+    header span { color: var(--ambar); }
+    header p {
+      margin: 5px 0 0;
+      font-size: 0.95rem;
+      color: var(--azul);
+    }
+    .contenedor {
+      max-width: 1000px;
+      margin: 30px auto;
+      padding: 0 15px;
+    }
+    .propiedad-card {
+      background: var(--blanco);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 35px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+      border-top: 5px solid var(--azul);
+    }
+    .titulo-precio {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .titulo-precio h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2rem;
+      margin: 0;
+      letter-spacing: 1px;
+    }
+    .precio {
+      background: var(--ambar);
+      color: var(--negro);
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-size: 1.2rem;
+    }
+    .ubicacion-link {
+      display: inline-block;
+      margin: 14px 0 6px;
+      color: #1a5276;
+      font-weight: 600;
+      text-decoration: none;
+      background: #eaf2f8;
+      padding: 9px 14px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+    }
+    .ubicacion-link:hover {
+      background: var(--azul);
+      color: var(--negro);
+    }
+    .caracteristicas-box {
+      background: var(--gris-fondo);
+      padding: 16px;
+      border-radius: 8px;
+      margin: 14px 0;
+      line-height: 1.65;
+      white-space: pre-line;
+      font-size: 0.95rem;
+      border-left: 4px solid var(--negro);
+    }
+    .btn-copiar {
+      background: var(--negro);
+      color: var(--blanco);
+      border: none;
+      padding: 12px 20px;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+      font-size: 0.9rem;
+      border-radius: 6px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.2s;
+    }
+    .btn-copiar:hover { background: #333333; }
+    .galeria {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 15px;
+      margin-top: 20px;
+    }
+    .foto-item {
+      border: 1px solid #e0e0e0;
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--blanco);
+      display: flex;
+      flex-direction: column;
+    }
+    .foto-item img {
+      width: 100%;
+      height: 195px;
+      object-fit: cover;
+      background: #eaeaea;
+    }
+    .btn-descargar {
+      display: block;
+      text-align: center;
+      background: var(--gris-fondo);
+      color: var(--negro);
+      text-decoration: none;
+      padding: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      border-top: 1px solid #e0e0e0;
+      transition: background 0.2s;
+    }
+    .btn-descargar:hover { background: var(--ambar); }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>JAVAK<span>+</span> CATÁLOGO DE PROPIEDADES</h1>
+  <p>Inventario actualizado en venta para asesores y aliados</p>
+</header>
+
+<div class="contenedor">
+
+  <!-- ==================== 1. RIVIERA I ==================== -->
+  <div class="propiedad-card">
+    <div class="titulo-precio">
+      <h2>1. RIVIERA I</h2>
+      <div class="precio">$3,300,000</div>
+    </div>
+    <a class="ubicacion-link" href="https://maps.app.goo.gl/mcrnig5aqcnXcX3t5?g_st=ic" target="_blank">
+      📍 Ver ubicación en Google Maps
+    </a>
+    <div class="caracteristicas-box" id="texto-casa-1">🏡 *RIVIERA I*
+💰 Precio: $3,300,000
+🛏️ 3 recámaras
+🚿 2.5 baños
+🚗 Cochera para 2 autos
+🏢 3 niveles
+💳 Acepta: INFONAVIT, FOVISSSTE, crédito bancario y contado.</div>
+    <button class="btn-copiar" onclick="copiarTexto('texto-casa-1', this)">
+      📋 Copiar características
+    </button>
+    <div class="galeria">
+      <div class="foto-item"><img src="img/casa1-1.jpg" alt="Riviera I - 1"><a class="btn-descargar" href="img/casa1-1.jpg" download="Riviera-I-1.jpg">⬇️ Descargar foto 1</a></div>
+      <div class="foto-item"><img src="img/casa1-2.jpg" alt="Riviera I - 2"><a class="btn-descargar" href="img/casa1-2.jpg" download="Riviera-I-2.jpg">⬇️ Descargar foto 2</a></div>
+      <div class="foto-item"><img src="img/casa1-3.jpg" alt="Riviera I - 3"><a class="btn-descargar" href="img/casa1-3.jpg" download="Riviera-I-3.jpg">⬇️ Descargar foto 3</a></div>
+      <div class="foto-item"><img src="img/casa1-4.jpg" alt="Riviera I - 4"><a class="btn-descargar" href="img/casa1-4.jpg" download="Riviera-I-4.jpg">⬇️ Descargar foto 4</a></div>
+      <div class="foto-item"><img src="img/casa1-5.jpg" alt="Riviera I - 5"><a class="btn-descargar" href="img/casa1-5.jpg" download="Riviera-I-5.jpg">⬇️ Descargar foto 5</a></div>
+      <div class="foto-item"><img src="img/casa1-6.jpg" alt="Riviera I - 6"><a class="btn-descargar" href="img/casa1-6.jpg" download="Riviera-I-6.jpg">⬇️ Descargar foto 6</a></div>
+    </div>
+  </div>
+
+  <!-- ==================== 2. INDECO ==================== -->
+  <div class="propiedad-card">
+    <div class="titulo-precio">
+      <h2>2. INDECO</h2>
+      <div class="precio">$2,300,000</div>
+    </div>
+    <a class="ubicacion-link" href="https://maps.app.goo.gl/ubLR1ycE6uEycCUi9?g_st=ic" target="_blank">
+      📍 Ver ubicación en Google Maps
+    </a>
+    <div class="caracteristicas-box" id="texto-casa-2">🏡 *INDECO*
+💰 Precio: $2,300,000
+🛏️ 3 recámaras
+🚿 2 baños
+🚗 Cochera para 1 auto
+🏢 2 niveles
+✨ Aljibe y tanque estacionario.
+💳 Acepta: Contado.</div>
+    <button class="btn-copiar" onclick="copiarTexto('texto-casa-2', this)">
+      📋 Copiar características
+    </button>
+    <div class="galeria">
+      <div class="foto-item"><img src="img/casa2-1.jpg" alt="Indeco - 1"><a class="btn-descargar" href="img/casa2-1.jpg" download="Indeco-1.jpg">⬇️ Descargar foto 1</a></div>
+      <div class="foto-item"><img src="img/casa2-2.jpg" alt="Indeco - 2"><a class="btn-descargar" href="img/casa2-2.jpg" download="Indeco-2.jpg">⬇️ Descargar foto 2</a></div>
+      <div class="foto-item"><img src="img/casa2-3.jpg" alt="Indeco - 3"><a class="btn-descargar" href="img/casa2-3.jpg" download="Indeco-3.jpg">⬇️ Descargar foto 3</a></div>
+      <div class="foto-item"><img src="img/casa2-4.jpg" alt="Indeco - 4"><a class="btn-descargar" href="img/casa2-4.jpg" download="Indeco-4.jpg">⬇️ Descargar foto 4</a></div>
+      <div class="foto-item"><img src="img/casa2-5.jpg" alt="Indeco - 5"><a class="btn-descargar" href="img/casa2-5.jpg" download="Indeco-5.jpg">⬇️ Descargar foto 5</a></div>
+      <div class="foto-item"><img src="img/casa2-6.jpg" alt="Indeco - 6"><a class="btn-descargar" href="img/casa2-6.jpg" download="Indeco-6.jpg">⬇️ Descargar foto 6</a></div>
+    </div>
+  </div>
+
+  <!-- ==================== 3. LOMAS DE LA MAESTRANZA ==================== -->
+  <div class="propiedad-card">
+    <div class="titulo-precio">
+      <h2>3. LOMAS DE LA MAESTRANZA</h2>
+      <div class="precio">$1,400,000</div>
+    </div>
+    <a class="ubicacion-link" href="https://maps.app.goo.gl/LXkqJT2FdgQUP8YV9" target="_blank">
+      📍 Ver ubicación en Google Maps
+    </a>
+    <div class="caracteristicas-box" id="texto-casa-3">🏡 *LOMAS DE LA MAESTRANZA*
+💰 Precio: $1,400,000
+🛏️ 3 recámaras
+🚿 2.5 baños
+🚗 Cochera para 1 auto
+🏢 3 niveles
+📐 Terreno: 67.20 m² | Construcción: 140.37 m²
+💳 Acepta: INFONAVIT, FOVISSSTE, crédito bancario y contado.</div>
+    <button class="btn-copiar" onclick="copiarTexto('texto-casa-3', this)">
+      📋 Copiar características
+    </button>
+    <div class="galeria">
+      <div class="foto-item"><img src="img/casa3-1.jpg" alt="Lomas de la Maestranza - 1"><a class="btn-descargar" href="img/casa3-1.jpg" download="Lomas-Maestranza-1.jpg">⬇️ Descargar foto 1</a></div>
+      <div class="foto-item"><img src="img/casa3-2.jpg" alt="Lomas de la Maestranza - 2"><a class="btn-descargar" href="img/casa3-2.jpg" download="Lomas-Maestranza-2.jpg">⬇️ Descargar foto 2</a></div>
+      <div class="foto-item"><img src="img/casa3-3.jpg" alt="Lomas de la Maestranza - 3"><a class="btn-descargar" href="img/casa3-3.jpg" download="Lomas-Maestranza-3.jpg">⬇️ Descargar foto 3</a></div>
+      <div class="foto-item"><img src="img/casa3-4.jpg" alt="Lomas de la Maestranza - 4"><a class="btn-descargar" href="img/casa3-4.jpg" download="Lomas-Maestranza-4.jpg">⬇️ Descargar foto 4</a></div>
+      <div class="foto-item"><img src="img/casa3-5.jpg" alt="Lomas de la Maestranza - 5"><a class="btn-descargar" href="img/casa3-5.jpg" download="Lomas-Maestranza-5.jpg">⬇️ Descargar foto 5</a></div>
+      <div class="foto-item"><img src="img/casa3-6.jpg" alt="Lomas de la Maestranza - 6"><a class="btn-descargar" href="img/casa3-6.jpg" download="Lomas-Maestranza-6.jpg">⬇️ Descargar foto 6</a></div>
+    </div>
+  </div>
+
+  <!-- ==================== 4. JARDINES DE TORREMOLINOS ==================== -->
+  <div class="propiedad-card">
+    <div class="titulo-precio">
+      <h2>4. JARDINES DE TORREMOLINOS</h2>
+      <div class="precio">$3,200,000</div>
+    </div>
+    <a class="ubicacion-link" href="https://maps.app.goo.gl/z4BScg8sNxQ13fWZ6" target="_blank">
+      📍 Ver ubicación en Google Maps
+    </a>
+    <div class="caracteristicas-box" id="texto-casa-4">🏡 *JARDINES DE TORREMOLINOS*
+💰 Precio: $3,200,000
+🛏️ 2 recámaras
+🚿 1.5 baños
+🚗 Cochera para 1 auto
+🏢 2 niveles
+✨ Tanque estacionario y aljibe.
+💳 Acepta: INFONAVIT, FOVISSSTE, crédito bancario y contado.</div>
+    <button class="btn-copiar" onclick="copiarTexto('texto-casa-4', this)">
+      📋 Copiar características
+    </button>
+    <div class="galeria">
+      <div class="foto-item"><img src="img/casa4-1.jpg" alt="Jardines de Torremolinos - 1"><a class="btn-descargar" href="img/casa4-1.jpg" download="Jardines-Torremolinos-1.jpg">⬇️ Descargar foto 1</a></div>
+      <div class="foto-item"><img src="img/casa4-2.jpg" alt="Jardines de Torremolinos - 2"><a class="btn-descargar" href="img/casa4-2.jpg" download="Jardines-Torremolinos-2.jpg">⬇️ Descargar foto 2</a></div>
+      <div class="foto-item"><img src="img/casa4-3.jpg" alt="Jardines de Torremolinos - 3"><a class="btn-descargar" href="img/casa4-3.jpg" download="Jardines-Torremolinos-3.jpg">⬇️ Descargar foto 3</a></div>
+      <div class="foto-item"><img src="img/casa4-4.jpg" alt="Jardines de Torremolinos - 4"><a class="btn-descargar" href="img/casa4-4.jpg" download="Jardines-Torremolinos-4.jpg">⬇️ Descargar foto 4</a></div>
+      <div class="foto-item"><img src="img/casa4-5.jpg" alt="Jardines de Torremolinos - 5"><a class="btn-descargar" href="img/casa4-5.jpg" download="Jardines-Torremolinos-5.jpg">⬇️ Descargar foto 5</a></div>
+      <div class="foto-item"><img src="img/casa4-6.jpg" alt="Jardines de Torremolinos - 6"><a class="btn-descargar" href="img/casa4-6.jpg" download="Jardines-Torremolinos-6.jpg">⬇️ Descargar foto 6</a></div>
+    </div>
+  </div>
+
+  <!-- ==================== 5. LOS PINOS ==================== -->
+  <div class="propiedad-card">
+    <div class="titulo-precio">
+      <h2>5. LOS PINOS</h2>
+      <div class="precio">$3,400,000</div>
+    </div>
+    <a class="ubicacion-link" href="https://maps.app.goo.gl/Vj3pM97swhqjmrBt9" target="_blank">
+      📍 Ver ubicación en Google Maps
+    </a>
+    <div class="caracteristicas-box" id="texto-casa-5">🏡 *LOS PINOS*
+💰 Precio: $3,400,000
+🛏️ 3 recámaras
+🚿 3 baños
+🚗 Cochera para 2 autos
+🏢 2 niveles
+✨ Calentador solar y cisterna.
+💳 Acepta: Crédito bancario y contado.</div>
+    <button class="btn-copiar" onclick="copiarTexto('texto-casa-5', this)">
+      📋 Copiar características
+    </button>
+    <div class="galeria">
+      <div class="foto-item"><img src="img/casa5-1.jpg" alt="Los Pinos - 1"><a class="btn-descargar" href="img/casa5-1.jpg" download="Los-Pinos-1.jpg">⬇️ Descargar foto 1</a></div>
+      <div class="foto-item"><img src="img/casa5-2.jpg" alt="Los Pinos - 2"><a class="btn-descargar" href="img/casa5-2.jpg" download="Los-Pinos-2.jpg">⬇️ Descargar foto 2</a></div>
+      <div class="foto-item"><img src="img/casa5-3.jpg" alt="Los Pinos - 3"><a class="btn-descargar" href="img/casa5-3.jpg" download="Los-Pinos-3.jpg">⬇️ Descargar foto 3</a></div>
+      <div class="foto-item"><img src="img/casa5-4.jpg" alt="Los Pinos - 4"><a class="btn-descargar" href="img/casa5-4.jpg" download="Los-Pinos-4.jpg">⬇️ Descargar foto 4</a></div>
+      <div class="foto-item"><img src="img/casa5-5.jpg" alt="Los Pinos - 5"><a class="btn-descargar" href="img/casa5-5.jpg" download="Los-Pinos-5.jpg">⬇️ Descargar foto 5</a></div>
+      <div class="foto-item"><img src="img/casa5-6.jpg" alt="Los Pinos - 6"><a class="btn-descargar" href="img/casa5-6.jpg" download="Los-Pinos-6.jpg">⬇️ Descargar foto 6</a></div>
+    </div>
+  </div>
+
+  <!-- ==================== 6. TERRENOS – COL. LAS MARGARITAS ==================== -->
+  <div class="propiedad-card">
+    <div class="titulo-precio">
+      <h2>6. TERRENOS – COL. LAS MARGARITAS</h2>
+      <div class="precio">$900,000</div>
+    </div>
+    <a class="ubicacion-link" href="https://maps.app.goo.gl/KmY8euoTKZoe23nC7" target="_blank">
+      📍 Ver ubicación en Google Maps (Av. Ferrocarril, Col. Las Margaritas)
+    </a>
+    <div class="caracteristicas-box" id="texto-casa-6">📐 *TERRENOS – COL. LAS MARGARITAS*
+💰 Precio: $900,000
+🏞️ Venta de 2 terrenos
+📏 Medidas: 6 × 14.5 m cada uno
+🗺️ Superficie: 87 m² cada terreno
+📍 Ubicación: Av. Ferrocarril, Col. Las Margaritas</div>
+    <button class="btn-copiar" onclick="copiarTexto('texto-casa-6', this)">
+      📋 Copiar características
+    </button>
+    <div class="galeria">
+      <div class="foto-item"><img src="img/casa6-1.jpg" alt="Terrenos Las Margaritas - 1"><a class="btn-descargar" href="img/casa6-1.jpg" download="Terrenos-Margaritas-1.jpg">⬇️ Descargar foto 1</a></div>
+      <div class="foto-item"><img src="img/casa6-2.jpg" alt="Terrenos Las Margaritas - 2"><a class="btn-descargar" href="img/casa6-2.jpg" download="Terrenos-Margaritas-2.jpg">⬇️ Descargar foto 2</a></div>
+      <div class="foto-item"><img src="img/casa6-3.jpg" alt="Terrenos Las Margaritas - 3"><a class="btn-descargar" href="img/casa6-3.jpg" download="Terrenos-Margaritas-3.jpg">⬇️ Descargar foto 3</a></div>
+      <div class="foto-item"><img src="img/casa6-4.jpg" alt="Terrenos Las Margaritas - 4"><a class="btn-descargar" href="img/casa6-4.jpg" download="Terrenos-Margaritas-4.jpg">⬇️ Descargar foto 4</a></div>
+      <div class="foto-item"><img src="img/casa6-5.jpg" alt="Terrenos Las Margaritas - 5"><a class="btn-descargar" href="img/casa6-5.jpg" download="Terrenos-Margaritas-5.jpg">⬇️ Descargar foto 5</a></div>
+      <div class="foto-item"><img src="img/casa6-6.jpg" alt="Terrenos Las Margaritas - 6"><a class="btn-descargar" href="img/casa6-6.jpg" download="Terrenos-Margaritas-6.jpg">⬇️ Descargar foto 6</a></div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  function copiarTexto(idElemento, boton) {
+    const texto = document.getElementById(idElemento).innerText;
+    navigator.clipboard.writeText(texto).then(() => {
+      const textoOriginal = boton.innerHTML;
+      boton.innerHTML = "✅ ¡Copiado!";
+      boton.style.backgroundColor = "#2e7d32";
+      setTimeout(() => {
+        boton.innerHTML = textoOriginal;
+        boton.style.backgroundColor = "#000000";
+      }, 2000);
+    });
+  }
+</script>
+
+</body>
+</html>
